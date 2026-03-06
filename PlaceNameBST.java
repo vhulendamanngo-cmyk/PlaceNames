@@ -39,12 +39,14 @@ public class PlaceNameBST<T extends Comparable<T>>{
    }
    
    
-   
    public void insert(T data,PlaceNameNode<T> node){
       if(data.compareTo(node.data) <= 0){
       
          if(node.left == null){
-            node.left = new PlaceNameNode(data,null,null);
+            PlaceNameNode<T>  node1 = new PlaceNameNode(data,null,null);
+            if(!(presence(node,root))){
+               node.left = node1;
+            }
          }
          else{
             insert(data,node.left);
@@ -53,7 +55,10 @@ public class PlaceNameBST<T extends Comparable<T>>{
       }
       else{
          if(node.right == null){
-            node.right = new PlaceNameNode(data,null,null);
+            PlaceNameNode<T>  node1 = new PlaceNameNode(data,null,null);
+            if(!(presence(node,root))){
+               node.right = node1;
+            }
          }
          else{
             insert(data,node.right);
@@ -64,8 +69,23 @@ public class PlaceNameBST<T extends Comparable<T>>{
 
    }
     //check if the place name is in tree
-   public boolean presence(){
-   return false;
+   public boolean presence(PlaceNameNode<T> node,PlaceNameNode<T> root){
+      if(root == null){
+         return false;
+      }
+
+      else if(node.data.compareTo(root.data) == 0){
+      return true;
+      }
+
+      else if(node.data.compareTo(root.data) < 0){
+         return presence(node,root.left);
+      }
+      
+      else{
+         return presence(node,root.right);
+      
+      }
    }
 
    
@@ -75,7 +95,7 @@ public class PlaceNameBST<T extends Comparable<T>>{
       count = 0;
       if( root == null){
          System.out.println("yes1");
-         return placename+" was not found";
+         return "was not found";
       }
       return search(placename,root);
    
