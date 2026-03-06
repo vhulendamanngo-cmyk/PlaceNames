@@ -2,7 +2,7 @@
 //03/03/2026
 //a	record	class	storing	all	fields	for	one	place	(placename,	municipality,	province,	population).
 
-public class PlaceNameEntry {
+public class PlaceNameEntry implements Comparable<PlaceNameEntry> {
       
       private String placename = "";
       private String municipality="";
@@ -52,12 +52,14 @@ public class PlaceNameEntry {
       }
 
       public boolean equals(PlaceNameEntry place){
-            if( place == null){
-                  return false;
-            }
+      if( place == null){
+            return false;
+      }
+
       else if(placename.equals(place.getPlaceName())){
       return true;
       }
+
       return false;
       }
       
