@@ -51,7 +51,7 @@ public class PlaceNameBST<T extends Comparable<T>>{
          }
 
       }
-      else if(data.compareTo(node.data) >= 0){
+      else{
          if(node.right == null){
             node.right = new PlaceNameNode(data,null,null);
          }
@@ -70,9 +70,11 @@ public class PlaceNameBST<T extends Comparable<T>>{
 
    
 
-   public String Search(String placename){
+   public String search(String placename){
+
       count = 0;
       if( root == null){
+         System.out.println("yes1");
          return placename+" was not found";
       }
       return search(placename,root);
@@ -81,26 +83,38 @@ public class PlaceNameBST<T extends Comparable<T>>{
    
     //search for a node with this placename;
    public String search(String placename,PlaceNameNode<T> node){
+      
+      if(node == null){
+
+         System.out.println("yes2");
+         return placename+" was not found";
+      }
+
       PlaceNameNode<T> makenode = new PlaceNameNode(new PlaceNameEntry(placename,"","",""), null,null);
-      String str = placename+" was not found";
-      if(makenode.data.equals(node.data)){
+      if(makenode.data.compareTo(node.data) == 0){
          return node.data.toString();
       }
-      else if(node.left != null){
-          count++;
+      else if(makenode.data.compareTo(node.data) < 0 ){
+          
+      count++;
          return search(placename,node.left);
+         
+         
       }
-      else if(node.right != null){
+      else{
          count++;
          return search(placename,node.right);
-
+         
+         
       }
 
-      return placename+"was not found";
+      
    
    }
 
-
+   public int count(){
+      return count;
+   }
 
    }
 
