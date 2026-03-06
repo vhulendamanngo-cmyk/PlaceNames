@@ -9,7 +9,7 @@ public class PlaceNameArray {
 
       public void record(PlaceNameEntry store){
             if(!(presence(store))){
-         records[i] = store;
+            records[i] = store;
             i++;
       }
 
@@ -38,8 +38,10 @@ public class PlaceNameArray {
       
       }
       
-      
-      
+
+     public int countSearch(){
+      return countSearch;
+     }
       
       
 
