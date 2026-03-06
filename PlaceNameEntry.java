@@ -67,10 +67,21 @@ public class PlaceNameEntry implements Comparable<PlaceNameEntry> {
       return placename+","+municipality+","+province+","+population;
       }
       
-      @override
+      
       public int compareTo(PlaceNameEntry place){
-            return true;
+           if(placename.compareTo(place.getPlaceName()) == 0){
+            return 0;
+           }
+           else if(placename.compareTo(place.getPlaceName()) <= 0){
+           return -1;
+           }else{
+            return 1;
+           }
+
       }
+      
+      
+      
       
       
        
