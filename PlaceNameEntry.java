@@ -67,7 +67,8 @@ public class PlaceNameEntry implements Comparable<PlaceNameEntry> {
       return placename+","+municipality+","+province+","+population;
       }
       
-      public boolean compareTo(PlaceNameEntry place){
+      @override
+      public int compareTo(PlaceNameEntry place){
             return true;
       }
       
