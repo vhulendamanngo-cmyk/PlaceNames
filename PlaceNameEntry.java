@@ -4,10 +4,10 @@
 
 public class PlaceNameEntry {
       
-      private String placename;
-      private String municipality;
-      private String province;
-      private String population;
+      private String placename = "";
+      private String municipality="";
+      private String province ="";
+      private String population ="";
       
       public PlaceNameEntry(String placename,String municipality, String province ,String population){
       this.placename = placename;
@@ -52,7 +52,10 @@ public class PlaceNameEntry {
       }
 
       public boolean equals(PlaceNameEntry place){
-      if(placename == place.getPlaceName()){
+            if( place == null){
+                  return false;
+            }
+      else if(placename.equals(place.getPlaceName())){
       return true;
       }
       return false;
@@ -60,6 +63,10 @@ public class PlaceNameEntry {
       
       public String toString(){
       return placename+","+municipality+","+province+","+population;
+      }
+      
+      public boolean compareTo(PlaceNameEntry place){
+            return true;
       }
       
       
