@@ -3,12 +3,15 @@ public class PlaceNameArray {
       int i = 0;
       int countSearch = 0;
       
-      PlaceNameArray(PlaceNameEntry store){
-      if(!(presence(store))){
-      records[i] = store;
-      i++;
+      public PlaceNameArray(){
+      i =0;
       }
-      
+
+      public void record(PlaceNameEntry store){
+            if(!(presence(store))){
+         records[i] = store;
+            i++;
+      }
 
       }
 
