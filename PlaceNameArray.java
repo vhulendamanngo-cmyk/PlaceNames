@@ -1,5 +1,5 @@
 public class PlaceNameArray {
-      private PlaceNameEntry[] records = new PlaceNameEntry[14062];
+      private final PlaceNameEntry[] records = new PlaceNameEntry[14062];
       int i = 0;
       int countSearch = 0;
       
@@ -26,7 +26,7 @@ public class PlaceNameArray {
       
       }
       
-      public String Search(String placename){
+      public String search(String placename){
       countSearch = 0;
       for(int i=0;i<records.length;i++){
       if(placename.compareTo(records[i].getPlaceName()) == 0){
