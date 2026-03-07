@@ -1,3 +1,5 @@
+import java.util.ArrayList;
+
 public class PlaceNameBST<T extends Comparable<T>>{
     PlaceNameNode<T> root ;
     int count =0;
@@ -44,7 +46,7 @@ public class PlaceNameBST<T extends Comparable<T>>{
       
          if(node.left == null){
             PlaceNameNode<T>  node1 = new PlaceNameNode(data,null,null);
-            if(!(presence(node,root))){
+            if(!(presence(node1,root))){
                node.left = node1;
             }
          }
@@ -56,7 +58,7 @@ public class PlaceNameBST<T extends Comparable<T>>{
       else{
          if(node.right == null){
             PlaceNameNode<T>  node1 = new PlaceNameNode(data,null,null);
-            if(!(presence(node,root))){
+            if(!(presence(node1,root))){
                node.right = node1;
             }
          }
@@ -112,6 +114,7 @@ public class PlaceNameBST<T extends Comparable<T>>{
 
       PlaceNameNode<T> makenode = new PlaceNameNode(new PlaceNameEntry(placename,"","",""), null,null);
       if(makenode.data.compareTo(node.data) == 0){
+         count++;
          return node.data.toString();
       }
       else if(makenode.data.compareTo(node.data) < 0 ){
@@ -136,7 +139,24 @@ public class PlaceNameBST<T extends Comparable<T>>{
       return count;
    }
 
+   //used ai
+   public ArrayList<T> inOrder(ArrayList<T> list){
+      return inOrder(root,list);
    }
+
+   public ArrayList<T> inOrder(PlaceNameNode<T> node,ArrayList<T> list){
+      if(node == null){
+         return list;
+      }
+      inOrder(node.left,list);
+      list.add(node.data);
+      inOrder(node.right,list);
+
+      return list;
+   }
+
+   }
+
 
 
 
